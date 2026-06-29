@@ -11,7 +11,7 @@ class DataCollector:
     def get_data(self):
         if not os.path.exists(os.path.join(os.getcwd(), "lstm", "data")):
             os.makedirs(os.path.join(os.getcwd(), "lstm", "data"))
-        data = yf.download(self.ticker, start=self.start_date, end=self.end_date)
+        data = yf.download(self.ticker, start=self.start_date, end=self.end_date, auto_adjust=False, multi_level_index=False)
         data = data.to_csv(os.path.join(os.getcwd(), "lstm", "data", f"{self.ticker}.csv"))
         return "Data downloaded successfully!"
     

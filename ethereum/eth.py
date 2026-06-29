@@ -17,7 +17,7 @@ def load_model(path):
     return tf.keras.models.load_model(path)
 
 def get_eth():
-    eth = yf.download('ETH-CAD')
+    eth = yf.download('ETH-CAD', auto_adjust=False, multi_level_index=False)
     eth = eth.drop(['Open', 'High', 'Low', 'Close', 'Volume'], axis=1)
 
     # Load LSTM model
@@ -61,7 +61,7 @@ def get_eth():
     # Plot LSTM predictions
     plt.figure(figsize=(10, 7))
     eth['Adj Close'].plot(label='Observed (LSTM)', color='blue')
-    future_index = pd.date_range(start=eth.index[-1], periods=366, closed='right')  # One extra day for leap year
+    future_index = pd.date_range(start=eth.index[-1], periods=366, inclusive='right')  # One extra day for leap year
     future_df = pd.DataFrame({'Adj Close': future_predictions_lstm.flatten()}, index=future_index)
     future_df.plot(label='Forecasted (LSTM)', color='green')
     plt.title('Ethereum (ETH) Forecasting (LSTM)')

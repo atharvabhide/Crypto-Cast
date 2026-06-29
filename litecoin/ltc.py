@@ -17,7 +17,7 @@ def load_model(path):
     return tf.keras.models.load_model(path)
 
 def get_ltc():
-    ltc = yf.download('LTC-CAD')
+    ltc = yf.download('LTC-CAD', auto_adjust=False, multi_level_index=False)
     ltc = ltc.drop(['Open', 'High', 'Low', 'Close', 'Volume'], axis=1)
 
     # Load LSTM model
@@ -61,7 +61,7 @@ def get_ltc():
     # Plot LSTM predictions
     plt.figure(figsize=(10, 7))
     ltc['Adj Close'].plot(label='Observed (LSTM)', color='blue')
-    future_index = pd.date_range(start=ltc.index[-1], periods=366, closed='right')  # One extra day for leap year
+    future_index = pd.date_range(start=ltc.index[-1], periods=366, inclusive='right')  # One extra day for leap year
     future_df = pd.DataFrame({'Adj Close': future_predictions_lstm.flatten()}, index=future_index)
     future_df.plot(label='Forecasted (LSTM)', color='green')
     plt.title('Litecoin (LTC) Forecasting (LSTM)')

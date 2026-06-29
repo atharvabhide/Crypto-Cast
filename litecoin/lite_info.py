@@ -4,7 +4,7 @@ import plotly.graph_objs as go
 
 def get_lite_info():
 
-    data = yf.download("LTC-USD")
+    data = yf.download("LTC-USD", auto_adjust=False, multi_level_index=False)
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=list(data.index), y=list(data['Adj Close']), line=dict(color="#76D714")))
     fig.update_layout(
