@@ -17,7 +17,7 @@ def load_model(path):
     return tf.keras.models.load_model(path)
 
 def get_bit():
-    bitcoin = yf.download('BTC-CAD')
+    bitcoin = yf.download('BTC-CAD', auto_adjust=False, multi_level_index=False)
     bitcoin = bitcoin.drop(['Open', 'High', 'Low', 'Close', 'Volume'], axis=1)
 
     # Load LSTM model
@@ -61,7 +61,7 @@ def get_bit():
     # Plot LSTM predictions
     plt.figure(figsize=(10, 7))
     bitcoin['Adj Close'].plot(label='Observed (LSTM)', color='blue')
-    future_index = pd.date_range(start=bitcoin.index[-1], periods=366, closed='right')  # One extra day for leap year
+    future_index = pd.date_range(start=bitcoin.index[-1], periods=366, inclusive='right')  # One extra day for leap year
     future_df = pd.DataFrame({'Adj Close': future_predictions_lstm.flatten()}, index=future_index)
     future_df.plot(label='Forecasted (LSTM)', color='green')
     plt.title('Bitcoin (BTC) Forecasting (LSTM)')
